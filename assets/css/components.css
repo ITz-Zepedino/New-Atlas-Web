@@ -1,0 +1,223 @@
+/* components.css - Estilos para elementos reutilizables */
+
+/* --- BOTONES Y ENCABEZADOS --- */
+.cta-button {
+    background-color: var(--accent-color);
+    color: #FFFFFF;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--color-pink);
+    transform: translateY(-3px);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-text-color);
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: var(--secondary-text-color);
+    line-height: 1.7;
+}
+
+/* --- LOGO Y NAVEGACIÓN --- */
+.logo a {
+    color: var(--primary-text-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo img {
+    height: 50px; /* Ajustado para un header más compacto */
+    width: auto;
+    display: block;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: var(--secondary-text-color);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: var(--accent-color);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+    padding: 5px;
+}
+
+#theme-toggle svg {
+    width: 24px;
+    height: 24px;
+    color: var(--primary-text-color);
+}
+
+/* --- HERO --- */
+.hero h1, .hero p, .hero .cta-button {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #F9FAFB; /* Texto claro fijo por el fondo oscuro */
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #9CA3AF; /* Texto secundario claro fijo */
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+/* --- TARJETAS DE SERVICIO --- */
+.service-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+    margin: 0 auto 20px auto;
+    background-color: rgba(49, 133, 252, 0.1);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--accent-color);
+}
+
+.service-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    color: var(--primary-text-color);
+}
+
+.service-card p {
+    color: var(--secondary-text-color);
+    line-height: 1.6;
+}
+
+/* --- TARJETAS DE PROYECTO --- */
+.project-card {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.project-logo {
+    height: 40px;
+    margin-bottom: 20px;
+    align-self: flex-start; /* Alinea el logo a la izquierda */
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.tech-tag {
+    background-color: rgba(218, 65, 103, 0.1);
+    color: var(--color-pink);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.project-mockup {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+/* --- FORMULARIO DE CONTACTO --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--primary-text-color);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--card-background);
+    color: var(--primary-text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(49, 133, 252, 0.2);
+}

@@ -1,0 +1,42 @@
+/* base.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de Colores Principal (Modo Claro) */
+    --color-dark: rgba(64, 63, 76, 1);
+    --color-blue: rgba(49, 133, 252, 1);
+    --color-yellow: rgba(249, 220, 92, 1);
+    --color-pink: rgba(218, 65, 103, 1);
+
+    --background-color: #F9FAFB;
+    --card-background: #FFFFFF;
+    --primary-text-color: var(--color-dark);
+    --secondary-text-color: #6B7280;
+    --accent-color: var(--color-blue);
+    --border-color: #E5E7EB;
+}
+
+body.dark-mode {
+    /* Paleta de Colores (Modo Oscuro) */
+    --background-color: #171717;
+    --card-background: #1F2937;
+    --primary-text-color: #F9FAFB;
+    --secondary-text-color: #9CA3AF;
+    --border-color: #374151;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--primary-text-color);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
