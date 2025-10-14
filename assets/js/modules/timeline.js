@@ -1,4 +1,4 @@
-// assets/js/modules/timeline.js
+// assets/js/modules/timeline.js - CORREGIDO
 
 // Importamos los datos de la metodología
 import { methodologySteps } from './methodologyData.js';
@@ -37,7 +37,10 @@ function initTimelineAnimation() {
         entries.forEach(entry => {
             // Si el elemento está en la pantalla, añade la clase.
             if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
+                // Pequeño delay para mejorar la animación
+                setTimeout(() => {
+                    entry.target.classList.add('is-visible');
+                }, 100);
             } 
             // Si no está en la pantalla, quita la clase.
             else {
@@ -45,13 +48,17 @@ function initTimelineAnimation() {
             }
         });
     }, {
-        threshold: 0.1
+        threshold: 0.2, // 20% del elemento visible
+        rootMargin: '0px 0px -80px 0px' // Activar un poco antes de que sea completamente visible
     });
 
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    timelineItems.forEach(item => {
-        observer.observe(item);
-    });
+    // Usar un pequeño delay antes de observar para asegurar que el DOM esté listo
+    setTimeout(() => {
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach(item => {
+            observer.observe(item);
+        });
+    }, 100);
 }
 
 /**
@@ -59,5 +66,8 @@ function initTimelineAnimation() {
  */
 export function initTimeline() {
     renderTimeline();
-    initTimelineAnimation();
+    // Esperamos un momento después de renderizar para iniciar las animaciones
+    requestAnimationFrame(() => {
+        initTimelineAnimation();
+    });
 }

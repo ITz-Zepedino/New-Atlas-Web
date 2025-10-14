@@ -1,4 +1,4 @@
-// main.js - Punto de entrada modular mejorado
+// main.js - Punto de entrada modular CORREGIDO
 import { initSmartHeader } from './modules/smartHeader.js';
 import { initThemeToggle } from './modules/themeToggle.js';
 import { initPortfolio } from './modules/portfolio.js';
@@ -7,15 +7,6 @@ import { initScrollAnimations } from './modules/scrollAnimations.js';
 import { initTimeline } from './modules/timeline.js';
 import { initSmoothScroll } from './modules/smoothScroll.js';
 
-// Performance: Usar requestIdleCallback para inicializaciones no críticas
-const initWithIdleCallback = (callback) => {
-    if ('requestIdleCallback' in window) {
-        requestIdleCallback(callback);
-    } else {
-        setTimeout(callback, 1);
-    }
-};
-
 document.addEventListener('DOMContentLoaded', () => {
     console.log("🚀 New Atlas Dynamics - Sitio cargado exitosamente");
     
@@ -23,14 +14,30 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmartHeader();
     initThemeToggle();
     initSmoothScroll();
+    initPortfolio();
     
-    // Inicializaciones no críticas (diferidas)
-    initWithIdleCallback(() => {
-        initPortfolio();
-        initTypewriter();
+    // Timeline debe inicializarse antes de las animaciones
+    initTimeline();
+    
+    // Pequeño delay para asegurar que el DOM esté listo
+    setTimeout(() => {
         initScrollAnimations();
-        initTimeline();
-    });
+    }, 100);
+    
+    // Typewriter se inicia después de todo lo demás
+    // Esperamos a que TypeIt esté completamente cargado
+    if (typeof TypeIt !== 'undefined') {
+        initTypewriter();
+    } else {
+        // Si no está cargado, esperamos un poco más
+        setTimeout(() => {
+            if (typeof TypeIt !== 'undefined') {
+                initTypewriter();
+            } else {
+                console.error('TypeIt no se cargó correctamente');
+            }
+        }, 500);
+    }
     
     // Log de rendimiento en desarrollo
     if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
