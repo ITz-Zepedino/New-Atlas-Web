@@ -12,6 +12,8 @@ import { initAIChatbot } from './modules/aiChatbot.js';
 import { initROICalculator } from './modules/roiCalculator.js';
 import { initLiveMetricsDashboard } from './modules/liveMetricsDashboard.js';
 import { initEasterEggs } from './modules/easterEggs.js';
+import { initTestimonialsCarousel } from './modules/testimonialsCarousel.js';
+import { initEnhancedPortfolio } from './modules/enhancedPortfolio.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log("🚀 New Atlas Dynamics - Sitio cargado con funcionalidades innovadoras");
@@ -21,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initSmoothScroll();
     initPortfolio();
+    initEnhancedPortfolio();
     initFloatingContact();
     initFAQ();
     
@@ -28,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initAIChatbot();
     initROICalculator();
     initLiveMetricsDashboard();
+    initTestimonialsCarousel();
     initEasterEggs();
     
     // Timeline debe inicializarse antes de las animaciones
@@ -65,5 +69,5 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    console.log('✨ Funcionalidades activas: Chatbot IA, Calculadora ROI, Dashboard en vivo, Easter Eggs');
+    console.log('✨ Funcionalidades activas: Chatbot IA, Calculadora ROI, Dashboard en vivo, Portafolio mejorado, Testimonios, Easter Eggs');
 });
