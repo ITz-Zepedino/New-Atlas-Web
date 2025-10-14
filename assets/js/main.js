@@ -1,4 +1,4 @@
-// main.js - Punto de entrada modular CORREGIDO
+// main.js - Punto de entrada modular MEJORADO
 import { initSmartHeader } from './modules/smartHeader.js';
 import { initThemeToggle } from './modules/themeToggle.js';
 import { initPortfolio } from './modules/portfolio.js';
@@ -8,9 +8,13 @@ import { initTimeline } from './modules/timeline.js';
 import { initSmoothScroll } from './modules/smoothScroll.js';
 import { initFloatingContact } from './modules/floatingContact.js';
 import { initFAQ } from './modules/faq.js';
+import { initAIChatbot } from './modules/aiChatbot.js';
+import { initROICalculator } from './modules/roiCalculator.js';
+import { initLiveMetricsDashboard } from './modules/liveMetricsDashboard.js';
+import { initEasterEggs } from './modules/easterEggs.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("🚀 New Atlas Dynamics - Sitio cargado exitosamente");
+    console.log("🚀 New Atlas Dynamics - Sitio cargado con funcionalidades innovadoras");
     
     // Inicializaciones críticas (inmediatas)
     initSmartHeader();
@@ -19,6 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initPortfolio();
     initFloatingContact();
     initFAQ();
+    
+    // Nuevas funcionalidades innovadoras
+    initAIChatbot();
+    initROICalculator();
+    initLiveMetricsDashboard();
+    initEasterEggs();
     
     // Timeline debe inicializarse antes de las animaciones
     initTimeline();
@@ -54,4 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+    
+    console.log('✨ Funcionalidades activas: Chatbot IA, Calculadora ROI, Dashboard en vivo, Easter Eggs');
 });
