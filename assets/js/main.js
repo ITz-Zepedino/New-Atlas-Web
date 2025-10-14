@@ -6,6 +6,8 @@ import { initTypewriter } from './modules/typewriterEffect.js';
 import { initScrollAnimations } from './modules/scrollAnimations.js';
 import { initTimeline } from './modules/timeline.js';
 import { initSmoothScroll } from './modules/smoothScroll.js';
+import { initFloatingContact } from './modules/floatingContact.js';
+import { initFAQ } from './modules/faq.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log("🚀 New Atlas Dynamics - Sitio cargado exitosamente");
@@ -15,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initSmoothScroll();
     initPortfolio();
+    initFloatingContact();
+    initFAQ();
     
     // Timeline debe inicializarse antes de las animaciones
     initTimeline();

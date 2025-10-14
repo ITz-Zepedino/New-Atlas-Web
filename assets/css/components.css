@@ -335,3 +335,327 @@
         max-width: 90%;
     }
 }
+
+/* --- MÉTRICAS DE IMPACTO --- */
+.impact-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-lg);
+    background: var(--gradient-subtle);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+@media (max-width: 768px) {
+    .impact-metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+.metric-item {
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: var(--secondary-text-color);
+    font-weight: 500;
+}
+
+.metric-comparison {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.metric-comparison .before {
+    color: var(--color-gray-500);
+    text-decoration: line-through;
+}
+
+.metric-comparison .after {
+    color: var(--color-success);
+}
+
+.metric-comparison svg {
+    color: var(--accent-color);
+}
+
+/* --- SECCIÓN DIFERENCIADORES --- */
+.differentiators-section {
+    background: var(--background-secondary);
+    padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.differentiators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-xl);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.diff-card {
+    background: var(--card-background);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.diff-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transition: transform var(--transition-base);
+}
+
+.diff-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--accent-color);
+}
+
+.diff-card:hover::before {
+    transform: scaleX(1);
+}
+
+.diff-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto var(--spacing-lg);
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    transition: all var(--transition-base);
+}
+
+.diff-card:hover .diff-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.diff-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+.diff-card h3 {
+    margin-bottom: var(--spacing-md);
+    font-size: 1.5rem;
+}
+
+.diff-card p {
+    color: var(--secondary-text-color);
+    line-height: 1.7;
+}
+
+/* --- WIDGET FLOTANTE DE CONTACTO --- */
+.floating-contact {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 999;
+}
+
+.contact-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+    color: #FFFFFF;
+}
+
+.contact-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.4);
+}
+
+.contact-toggle.active {
+    transform: rotate(90deg);
+}
+
+.contact-toggle svg {
+    width: 28px;
+    height: 28px;
+}
+
+.contact-options {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all var(--transition-base);
+}
+
+.contact-options.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.contact-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.25rem;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.contact-option:hover {
+    transform: translateX(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.contact-option svg {
+    width: 24px;
+    height: 24px;
+}
+
+.email-option:hover {
+    background: #3B82F6;
+    color: #FFFFFF;
+    border-color: #3B82F6;
+}
+
+.whatsapp-option:hover {
+    background: #25D366;
+    color: #FFFFFF;
+    border-color: #25D366;
+}
+
+@media (max-width: 768px) {
+    .floating-contact {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    
+    .contact-toggle {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+/* --- SECCIÓN FAQ --- */
+.faq-section {
+    background: var(--background-color);
+    padding: var(--spacing-3xl) var(--spacing-lg);
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.faq-item {
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.faq-item:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.faq-item.active {
+    border-color: var(--accent-color);
+}
+
+.faq-question {
+    width: 100%;
+    padding: var(--spacing-lg);
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--primary-text-color);
+    transition: color var(--transition-base);
+}
+
+.faq-question:hover {
+    color: var(--accent-color);
+}
+
+.faq-question svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+    color: var(--accent-color);
+}
+
+.faq-item.active .faq-question svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.faq-answer p {
+    color: var(--secondary-text-color);
+    line-height: 1.7;
+}

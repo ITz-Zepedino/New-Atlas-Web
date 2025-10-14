@@ -10,9 +10,9 @@ let fgCanvasElement = document.querySelector("#foreground");
 let bgCanvasElement = document.querySelector("#background");
 let kowalskiCanvasElement = document.querySelector("#kowalskiground");
 
-let fgCanvasCtx = fgCanvasElement.getContext('2d');
-let bgCanvasCtx = bgCanvasElement.getContext('2d');
-let kowalskiCanvasCtx = kowalskiCanvasElement.getContext('2d');
+let fgCanvasCtx = fgCanvasElement.getContext('2d', { willReadFrequently: true });
+let bgCanvasCtx = bgCanvasElement.getContext('2d', { willReadFrequently: true });
+let kowalskiCanvasCtx = kowalskiCanvasElement.getContext('2d', { willReadFrequently: true });
 
 function fullSizeCanvas(canvas) {
     // canvas.width = window.innerHeight - 2; // -2 accounts for the border
@@ -167,14 +167,11 @@ function frame() {
     if (count == 0) {   
         // LAST_COLOR = COLOR     
         COLOR = COLORS[getRandomInt(0, COLORS.length)];
-        console.log(COLOR)
     }
     count++;
     count %= 30;
 
     tiem++;
-
-    console.log(count)
 }
 
 window.addEventListener("mousemove", windowOnMuseMove)
